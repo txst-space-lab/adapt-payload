@@ -1,0 +1,15 @@
+services:
+  adapt-payload:
+    build: .
+    image: adapt-sim:latest
+    container_name: adapt-sim-env
+
+    # Persist as Daemon
+    tty: true
+    stdin_open: true
+    command: /bin/bash
+    
+    # Handle the shared directories.
+    volumes:
+      - ./workspace:/workspace
+    working_dir: /workspace
